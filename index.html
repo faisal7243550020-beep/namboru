@@ -1,0 +1,1569 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Namboru Par Miesop - Mie Sop Terenak di Medan!</title>
+<meta name="description" content="Namboru Par Miesop - Mie Sop Medan terenak dengan bahan fresh, tanpa pengawet. Pesan sekarang!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #09090b;
+  --bg-card: #18181b;
+  --bg-card-hover: #1f1f23;
+  --lime: #bef264;
+  --fuchsia: #e879f9;
+  --cyan: #22d3ee;
+  --orange: #fb923c;
+  --white: #fafafa;
+  --gray-100: #f4f4f5;
+  --gray-200: #e4e4e7;
+  --gray-400: #a1a1aa;
+  --gray-500: #71717a;
+  --gray-600: #52525b;
+  --gray-700: #3f3f46;
+  --gray-800: #27272a;
+  --gray-900: #18181b;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { cursor: pointer; font-family: var(--font); border: none; outline: none; }
+ul { list-style: none; }
+
+/* ===== NOISE OVERLAY ===== */
+.noise-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 9999; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  padding: 1rem 2rem;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  background: transparent;
+}
+.navbar.scrolled {
+  background: rgba(9, 9, 11, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 0.75rem 2rem;
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+.navbar-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-logo {
+  font-size: 1.5rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--lime), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text; text-transform: uppercase; letter-spacing: -1px;
+}
+.nav-links { display: flex; gap: 2rem; align-items: center; }
+.nav-links a {
+  font-size: 0.9rem; font-weight: 500; color: var(--gray-400);
+  transition: color 0.3s; position: relative;
+}
+.nav-links a:hover { color: var(--lime); }
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--lime); transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  background: linear-gradient(135deg, var(--lime), #84cc16);
+  color: #09090b; font-weight: 700; font-size: 0.85rem;
+  padding: 0.6rem 1.5rem; border-radius: 50px;
+  transition: all 0.3s; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(190, 242, 100, 0.4); }
+
+/* Hamburger */
+.hamburger {
+  display: none; flex-direction: column; gap: 5px; cursor: pointer;
+  background: none; border: none; padding: 5px; z-index: 1001;
+}
+.hamburger span {
+  display: block; width: 25px; height: 2px; background: var(--white);
+  transition: all 0.3s; border-radius: 2px;
+}
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+/* Mobile Menu */
+.mobile-menu {
+  position: fixed; top: 0; right: -100%; width: 75%; max-width: 320px;
+  height: 100vh; background: rgba(24, 24, 27, 0.98);
+  backdrop-filter: blur(20px); z-index: 999;
+  display: flex; flex-direction: column; padding: 6rem 2rem 2rem;
+  gap: 1.5rem; transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.mobile-menu.open { right: 0; }
+.mobile-menu a {
+  font-size: 1.2rem; font-weight: 600; color: var(--gray-200);
+  padding: 0.75rem 0; border-bottom: 1px solid var(--gray-800);
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--lime); }
+.mobile-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6); z-index: 998; opacity: 0;
+  pointer-events: none; transition: opacity 0.4s;
+}
+.mobile-overlay.show { opacity: 1; pointer-events: all; }
+
+/* ===== MARQUEE TICKER ===== */
+.ticker {
+  background: linear-gradient(90deg, var(--lime), var(--cyan), var(--fuchsia), var(--orange), var(--lime));
+  background-size: 200% 100%;
+  animation: tickerGradient 4s linear infinite;
+  padding: 0.5rem 0; overflow: hidden; position: relative; z-index: 10;
+}
+@keyframes tickerGradient { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
+.ticker-content {
+  display: flex; white-space: nowrap;
+  animation: tickerScroll 20s linear infinite;
+}
+@keyframes tickerScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker-item {
+  color: #09090b; font-weight: 800; font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 1px;
+  padding: 0 2rem; flex-shrink: 0;
+}
+.ticker-item span { margin: 0 0.5rem; }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; min-height: 100vh;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: url('images/hero-bg.png') center/cover no-repeat;
+  filter: brightness(0.3) saturate(1.3);
+}
+.hero-bg::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  background: linear-gradient(180deg, rgba(9,9,11,0.6) 0%, rgba(9,9,11,0.3) 50%, rgba(9,9,11,0.95) 100%);
+}
+.hero-glow {
+  position: absolute; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(190,242,100,0.15) 0%, transparent 70%);
+  top: 20%; left: 50%; transform: translateX(-50%);
+  animation: heroGlow 4s ease-in-out infinite alternate;
+}
+@keyframes heroGlow { 0% { opacity: 0.5; transform: translateX(-50%) scale(1); } 100% { opacity: 1; transform: translateX(-50%) scale(1.2); } }
+
+/* Steam Particles */
+.steam-container {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: hidden; z-index: 2;
+}
+.steam-particle {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  animation: steamRise linear infinite;
+}
+@keyframes steamRise {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 0.6; }
+  100% { transform: translateY(-400px) scale(2.5); opacity: 0; }
+}
+
+.hero-content {
+  position: relative; z-index: 5; text-align: center;
+  padding: 2rem; max-width: 800px;
+}
+.hero-badge {
+  display: inline-block; padding: 0.4rem 1.2rem; border-radius: 50px;
+  background: rgba(190,242,100,0.1); border: 1px solid rgba(190,242,100,0.3);
+  color: var(--lime); font-size: 0.8rem; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+.hero-title {
+  font-size: clamp(2.5rem, 8vw, 5rem); font-weight: 900;
+  line-height: 1.05; margin-bottom: 1.5rem;
+  animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+.hero-title .gradient-text {
+  background: linear-gradient(135deg, var(--lime), var(--cyan), var(--fuchsia));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.hero-subtitle {
+  font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--gray-400);
+  max-width: 600px; margin: 0 auto 2rem; font-weight: 400;
+  animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+.hero-buttons {
+  display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease-out 0.6s both;
+}
+.btn-primary {
+  background: linear-gradient(135deg, var(--lime), #84cc16);
+  color: #09090b; font-weight: 700; font-size: 1rem;
+  padding: 0.9rem 2rem; border-radius: 50px;
+  transition: all 0.3s; display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(190,242,100,0.4); }
+.btn-secondary {
+  background: transparent; color: var(--white); font-weight: 600; font-size: 1rem;
+  padding: 0.9rem 2rem; border-radius: 50px;
+  border: 1px solid var(--gray-700); transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-secondary:hover { border-color: var(--lime); color: var(--lime); }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== STATS ===== */
+.stats {
+  padding: 4rem 2rem; position: relative;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-card) 50%, var(--bg) 100%);
+}
+.stats-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;
+}
+.stat-card {
+  text-align: center; padding: 2rem 1rem; border-radius: 16px;
+  background: rgba(39,39,42,0.5); border: 1px solid var(--gray-800);
+  transition: all 0.3s;
+}
+.stat-card:hover { border-color: var(--lime); transform: translateY(-4px); }
+.stat-number {
+  font-size: 2.5rem; font-weight: 900;
+  background: linear-gradient(135deg, var(--lime), var(--cyan));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.stat-label { font-size: 0.85rem; color: var(--gray-400); margin-top: 0.5rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+/* ===== SECTION COMMONS ===== */
+.section { padding: 5rem 2rem; position: relative; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-tag {
+  display: inline-block; padding: 0.3rem 1rem; border-radius: 50px;
+  font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+  letter-spacing: 2px; margin-bottom: 1rem;
+}
+.section-title { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; line-height: 1.1; margin-bottom: 1rem; }
+.section-desc { color: var(--gray-400); max-width: 600px; margin: 0 auto; font-size: 1.05rem; }
+
+/* ===== GACHA SPIN WHEEL ===== */
+.gacha {
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg-card) 50%, var(--bg) 100%);
+}
+.gacha-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 2rem;
+}
+.wheel-container { position: relative; width: 340px; height: 340px; }
+.wheel-container canvas { width: 340px; height: 340px; }
+.wheel-pointer {
+  position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 0;
+  border-left: 18px solid transparent; border-right: 18px solid transparent;
+  border-top: 30px solid var(--lime);
+  z-index: 10; filter: drop-shadow(0 0 8px rgba(190,242,100,0.6));
+}
+.wheel-center {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 60px; height: 60px; border-radius: 50%;
+  background: var(--bg); border: 3px solid var(--lime);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 0.7rem; color: var(--lime);
+  text-transform: uppercase; z-index: 10;
+}
+.spin-btn {
+  background: linear-gradient(135deg, var(--lime), #84cc16);
+  color: #09090b; font-weight: 800; font-size: 1.1rem;
+  padding: 1rem 3rem; border-radius: 50px;
+  transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px;
+}
+.spin-btn:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(190,242,100,0.4); }
+.spin-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.gacha-result {
+  min-height: 3rem; text-align: center; font-size: 1.2rem; font-weight: 700;
+  color: var(--lime); margin-top: 1rem;
+}
+
+/* ===== GALLERY ===== */
+.gallery-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.gallery-item {
+  position: relative; border-radius: 16px; overflow: hidden;
+  aspect-ratio: 4/3; cursor: pointer;
+  border: 1px solid var(--gray-800); transition: all 0.3s;
+}
+.gallery-item:hover { border-color: var(--lime); transform: translateY(-4px); }
+.gallery-item img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s;
+}
+.gallery-item:hover img { transform: scale(1.1); }
+.gallery-item .overlay {
+  position: absolute; bottom: 0; left: 0; width: 100%; padding: 1.5rem;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  transform: translateY(100%); transition: transform 0.3s;
+}
+.gallery-item:hover .overlay { transform: translateY(0); }
+.gallery-item .overlay h4 { font-weight: 700; font-size: 1rem; }
+.gallery-item .overlay p { color: var(--gray-400); font-size: 0.85rem; }
+
+/* Lightbox */
+.lightbox {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.92); z-index: 2000;
+  display: none; align-items: center; justify-content: center; padding: 2rem;
+}
+.lightbox.active { display: flex; }
+.lightbox img { max-width: 90%; max-height: 85vh; border-radius: 12px; object-fit: contain; }
+.lightbox-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: rgba(255,255,255,0.1); color: var(--white);
+  width: 48px; height: 48px; border-radius: 50%;
+  font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s; cursor: pointer; border: none;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.2); }
+
+/* ===== REVIEW FYP ===== */
+.review-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+.review-card {
+  background: var(--bg-card); border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--gray-800); transition: all 0.3s;
+}
+.review-card:hover { border-color: var(--fuchsia); transform: translateY(-4px); }
+.review-card img { width: 100%; aspect-ratio: 9/16; object-fit: cover; }
+.review-card-content { padding: 1rem; }
+.review-card-content h4 { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.3rem; }
+.review-card-content p { color: var(--gray-400); font-size: 0.8rem; }
+.review-stars { color: var(--orange); font-size: 0.85rem; margin-bottom: 0.3rem; }
+
+/* ===== MENU ===== */
+.menu-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+.menu-card {
+  background: var(--bg-card); border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--gray-800); transition: all 0.3s; position: relative;
+}
+.menu-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+.menu-card-badge {
+  position: absolute; top: 1rem; right: 1rem;
+  background: linear-gradient(135deg, var(--orange), #ea580c);
+  color: #09090b; font-weight: 700; font-size: 0.7rem;
+  padding: 0.3rem 0.8rem; border-radius: 50px;
+  text-transform: uppercase; letter-spacing: 0.5px; z-index: 2;
+}
+.menu-card-img {
+  width: 100%; aspect-ratio: 16/10; object-fit: cover;
+  transition: transform 0.5s;
+}
+.menu-card:hover .menu-card-img { transform: scale(1.05); }
+.menu-card-body { padding: 1.5rem; }
+.menu-card-body h3 { font-weight: 800; font-size: 1.15rem; margin-bottom: 0.5rem; }
+.menu-card-body p { color: var(--gray-400); font-size: 0.85rem; margin-bottom: 1rem; line-height: 1.5; }
+.menu-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.menu-price {
+  font-weight: 900; font-size: 1.3rem; color: var(--lime);
+}
+.menu-order-btn {
+  background: var(--bg); color: var(--white); font-weight: 600; font-size: 0.8rem;
+  padding: 0.5rem 1.2rem; border-radius: 50px;
+  border: 1px solid var(--gray-700); transition: all 0.3s;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+}
+.menu-order-btn:hover { border-color: var(--lime); color: var(--lime); }
+.menu-section-divider {
+  text-align: center; margin: 3rem 0 2rem; position: relative;
+}
+.menu-section-divider::before {
+  content: ''; position: absolute; top: 50%; left: 0; width: 100%; height: 1px;
+  background: var(--gray-800);
+}
+.menu-section-divider span {
+  background: var(--bg); padding: 0 1.5rem; position: relative; z-index: 1;
+  font-weight: 700; font-size: 1.1rem; text-transform: uppercase;
+  letter-spacing: 2px; color: var(--cyan);
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+.testimonial-card {
+  background: var(--bg-card); border-radius: 16px; padding: 2rem;
+  border: 1px solid var(--gray-800); transition: all 0.3s;
+}
+.testimonial-card:hover { border-color: var(--cyan); }
+.testimonial-stars { color: var(--orange); font-size: 0.9rem; margin-bottom: 1rem; }
+.testimonial-text {
+  font-size: 1rem; line-height: 1.7; color: var(--gray-200);
+  font-style: italic; margin-bottom: 1.5rem;
+}
+.testimonial-author { display: flex; align-items: center; gap: 1rem; }
+.testimonial-avatar {
+  width: 48px; height: 48px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--cyan);
+}
+.testimonial-name { font-weight: 700; font-size: 0.95rem; }
+.testimonial-role { color: var(--gray-500); font-size: 0.8rem; }
+
+/* ===== FOOTER ===== */
+.footer {
+  background: var(--bg-card); border-top: 1px solid var(--gray-800);
+  padding: 4rem 2rem 2rem;
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+}
+.footer-brand .nav-logo { font-size: 1.8rem; margin-bottom: 1rem; display: inline-block; }
+.footer-brand p { color: var(--gray-400); font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.5rem; }
+.footer-social { display: flex; gap: 0.75rem; }
+.footer-social a {
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--gray-800); display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s; font-size: 1rem;
+}
+.footer-social a:hover { background: var(--lime); color: #09090b; }
+.footer-col h4 {
+  font-weight: 700; font-size: 0.9rem; text-transform: uppercase;
+  letter-spacing: 1px; margin-bottom: 1.2rem; color: var(--white);
+}
+.footer-col a {
+  display: block; color: var(--gray-400); font-size: 0.9rem;
+  padding: 0.3rem 0; transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--lime); }
+.footer-bottom {
+  max-width: 1200px; margin: 3rem auto 0; padding-top: 2rem;
+  border-top: 1px solid var(--gray-800);
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.8rem; color: var(--gray-500);
+}
+
+/* ===== WA MODAL ===== */
+.wa-modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7); z-index: 3000;
+  display: none; align-items: center; justify-content: center; padding: 1rem;
+}
+.wa-modal-overlay.active { display: flex; }
+.wa-modal {
+  background: var(--bg-card); border-radius: 20px; padding: 2.5rem;
+  max-width: 440px; width: 100%; border: 1px solid var(--gray-800);
+  position: relative;
+}
+.wa-modal-close {
+  position: absolute; top: 1rem; right: 1rem;
+  background: none; border: none; color: var(--gray-400);
+  font-size: 1.5rem; cursor: pointer; transition: color 0.3s;
+}
+.wa-modal-close:hover { color: var(--white); }
+.wa-modal h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+.wa-modal p { color: var(--gray-400); font-size: 0.95rem; margin-bottom: 1.5rem; }
+.wa-modal label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 0.5rem; color: var(--gray-200); }
+.wa-modal input, .wa-modal textarea, .wa-modal select {
+  width: 100%; padding: 0.8rem 1rem; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--gray-700);
+  color: var(--white); font-family: var(--font); font-size: 0.95rem;
+  margin-bottom: 1rem; outline: none; transition: border-color 0.3s;
+}
+.wa-modal input:focus, .wa-modal textarea:focus, .wa-modal select:focus { border-color: var(--lime); }
+.wa-modal textarea { resize: vertical; min-height: 80px; }
+.wa-send-btn {
+  width: 100%; background: #25D366; color: #09090b; font-weight: 700;
+  font-size: 1rem; padding: 0.9rem; border-radius: 50px;
+  transition: all 0.3s; display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+.wa-send-btn:hover { background: #20bd5a; box-shadow: 0 0 20px rgba(37,211,102,0.3); }
+
+/* WA Return Overlay */
+.wa-return-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(9,9,11,0.97); z-index: 3500;
+  display: none; align-items: center; justify-content: center; flex-direction: column; gap: 1.5rem;
+}
+.wa-return-overlay.active { display: flex; }
+.wa-return-overlay .check-icon {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem; color: #09090b; animation: popIn 0.5s ease-out;
+}
+@keyframes popIn { 0% { transform: scale(0); } 50% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.wa-return-overlay h3 { font-size: 1.5rem; font-weight: 800; }
+.wa-return-overlay p { color: var(--gray-400); text-align: center; max-width: 400px; }
+.wa-return-btn {
+  background: linear-gradient(135deg, var(--lime), #84cc16);
+  color: #09090b; font-weight: 700; font-size: 1rem;
+  padding: 0.9rem 2.5rem; border-radius: 50px; transition: all 0.3s;
+  margin-top: 1rem;
+}
+.wa-return-btn:hover { transform: scale(1.05); box-shadow: 0 0 20px rgba(190,242,100,0.4); }
+
+/* ===== BACK TO TOP ===== */
+.back-to-top {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--lime), #84cc16);
+  color: #09090b; font-size: 1.2rem; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  z-index: 900; opacity: 0; pointer-events: none;
+  transition: all 0.3s; box-shadow: 0 4px 20px rgba(190,242,100,0.3);
+  border: none; cursor: pointer;
+}
+.back-to-top.visible { opacity: 1; pointer-events: all; }
+.back-to-top:hover { transform: translateY(-3px); }
+
+/* ===== TOAST ===== */
+.toast-container {
+  position: fixed; top: 5rem; right: 1.5rem; z-index: 4000;
+  display: flex; flex-direction: column; gap: 0.75rem;
+}
+.toast {
+  background: var(--bg-card); border: 1px solid var(--gray-700);
+  border-radius: 12px; padding: 1rem 1.5rem;
+  display: flex; align-items: center; gap: 0.75rem;
+  min-width: 280px; max-width: 380px;
+  animation: toastIn 0.4s ease-out;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+.toast.removing { animation: toastOut 0.3s ease-in forwards; }
+@keyframes toastIn { from { opacity: 0; transform: translateX(100px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes toastOut { from { opacity: 1; transform: translateX(0); } to { opacity: 0; transform: translateX(100px); } }
+.toast-icon { font-size: 1.3rem; flex-shrink: 0; }
+.toast-msg { font-size: 0.9rem; font-weight: 500; }
+.toast.success { border-color: var(--lime); }
+.toast.success .toast-icon { color: var(--lime); }
+.toast.info { border-color: var(--cyan); }
+.toast.info .toast-icon { color: var(--cyan); }
+.toast.warning { border-color: var(--orange); }
+.toast.warning .toast-icon { color: var(--orange); }
+
+/* ===== CONFETTI ===== */
+.confetti-container {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 5000; overflow: hidden;
+}
+.confetti-piece {
+  position: absolute; width: 10px; height: 10px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== FOMO POPUP ===== */
+.fomo-popup {
+  position: fixed; bottom: 2rem; left: 2rem;
+  background: var(--bg-card); border: 1px solid var(--gray-700);
+  border-radius: 16px; padding: 1.2rem 1.5rem;
+  max-width: 340px; z-index: 1500;
+  display: none; align-items: flex-start; gap: 1rem;
+  animation: toastIn 0.5s ease-out;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+}
+.fomo-popup.show { display: flex; }
+.fomo-popup-icon { font-size: 2rem; flex-shrink: 0; }
+.fomo-popup-text h4 { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.2rem; }
+.fomo-popup-text p { color: var(--gray-400); font-size: 0.8rem; }
+.fomo-popup-close {
+  position: absolute; top: 0.5rem; right: 0.5rem;
+  background: none; border: none; color: var(--gray-500);
+  cursor: pointer; font-size: 1rem; line-height: 1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .stats-inner { grid-template-columns: repeat(2, 1fr); }
+  .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  .wheel-container { width: 300px; height: 300px; }
+  .wheel-container canvas { width: 300px; height: 300px; }
+  .hero { min-height: 100svh; }
+  .fomo-popup { left: 1rem; right: 1rem; max-width: none; bottom: 1rem; }
+}
+@media (max-width: 480px) {
+  .stats-inner { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { padding: 1.5rem 0.5rem; }
+  .stat-number { font-size: 2rem; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .review-grid { grid-template-columns: 1fr 1fr; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .section { padding: 3rem 1rem; }
+  .wheel-container { width: 260px; height: 260px; }
+  .wheel-container canvas { width: 260px; height: 260px; }
+}
+
+/* ===== FOOD GLOW ===== */
+.food-glow {
+  position: relative;
+}
+.food-glow::after {
+  content: ''; position: absolute; bottom: -10px; left: 50%;
+  transform: translateX(-50%); width: 80%; height: 20px;
+  background: radial-gradient(ellipse, rgba(251,146,60,0.3) 0%, transparent 70%);
+  filter: blur(8px);
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gray-700); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-600); }
+
+/* ===== UTILITY ===== */
+.text-lime { color: var(--lime); }
+.text-fuchsia { color: var(--fuchsia); }
+.text-cyan { color: var(--cyan); }
+.text-orange { color: var(--orange); }
+.mt-2 { margin-top: 2rem; }
+
+/* ===== LOADING SHIMMER ===== */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.img-placeholder {
+  background: linear-gradient(90deg, var(--gray-800) 25%, var(--gray-700) 50%, var(--gray-800) 75%);
+  background-size: 200% 100%; animation: shimmer 1.5s infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- Noise Overlay -->
+<div class="noise-overlay" aria-hidden="true"></div>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="nav-logo">Namboru</a>
+    <div class="nav-links" id="navLinks">
+      <a href="#hero">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#gacha">Gacha</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#testimonials">Review</a>
+      <button class="nav-cta" onclick="openWaModal()">Pesan Sekarang</button>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMobileMenu()">Home</a>
+  <a href="#menu" onclick="closeMobileMenu()">Menu</a>
+  <a href="#gacha" onclick="closeMobileMenu()">Gacha</a>
+  <a href="#gallery" onclick="closeMobileMenu()">Gallery</a>
+  <a href="#testimonials" onclick="closeMobileMenu()">Review</a>
+  <button class="nav-cta" style="margin-top:1rem;" onclick="closeMobileMenu(); openWaModal();">Pesan Sekarang</button>
+</div>
+
+<!-- ===== MARQUEE TICKER ===== -->
+<div class="ticker">
+  <div class="ticker-content" id="tickerContent">
+    <span class="ticker-item">&#9733; MIE SOP TERENAK DI MEDAN <span>&#8226;</span> BAHAN 100% FRESH <span>&#8226;</span> TANPA PENGEWET <span>&#8226;</span> PENGIRIMAN CEPAT <span>&#8226;</span> DISKON SPESIAL SETIAP HARI <span>&#8226;</span></span>
+    <span class="ticker-item">&#9733; MIE SOP TERENAK DI MEDAN <span>&#8226;</span> BAHAN 100% FRESH <span>&#8226;</span> TANPA PENGEWET <span>&#8226;</span> PENGIRIMAN CEPAT <span>&#8226;</span> DISKON SPESIAL SETIAP HARI <span>&#8226;</span></span>
+    <span class="ticker-item">&#9733; MIE SOP TERENAK DI MEDAN <span>&#8226;</span> BAHAN 100% FRESH <span>&#8226;</span> TANPA PENGEWET <span>&#8226;</span> PENGIRIMAN CEPAT <span>&#8226;</span> DISKON SPESIAL SETIAP HARI <span>&#8226;</span></span>
+    <span class="ticker-item">&#9733; MIE SOP TERENAK DI MEDAN <span>&#8226;</span> BAHAN 100% FRESH <span>&#8226;</span> TANPA PENGEWET <span>&#8226;</span> PENGIRIMAN CEPAT <span>&#8226;</span> DISKON SPESIAL SETIAP HARI <span>&#8226;</span></span>
+  </div>
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="steam-container" id="steamContainer"></div>
+  <div class="hero-content">
+    <div class="hero-badge">&#127858; #MieSopMedanTerenak</div>
+    <h1 class="hero-title">
+      Rasa Yang<br><span class="gradient-text">Namboru Banget!</span>
+    </h1>
+    <p class="hero-subtitle">Mie Sop khas Medan dengan kuah kaldu yang gurih, bahan segar tanpa pengawet. Setiap mangkok adalah pengalaman rasa yang nggak bisa dilupain.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="openWaModal()">&#128172; Pesan via WA</button>
+      <a href="#menu" class="btn-secondary">&#128073; Lihat Menu</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats" id="stats">
+  <div class="stats-inner">
+    <div class="stat-card">
+      <div class="stat-number">1K+</div>
+      <div class="stat-label">Mangkok Terjual</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Bahan Fresh</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">7K</div>
+      <div class="stat-label">Mulai Dari</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">0%</div>
+      <div class="stat-label">Pengawet</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GACHA SPIN WHEEL ===== -->
+<section class="section gacha" id="gacha">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag" style="background: rgba(190,242,100,0.1); color: var(--lime); border: 1px solid rgba(190,242,100,0.3);">&#127922; Lucky Spin</div>
+      <h2 class="section-title">Spin <span class="text-lime">Gacha</span> Diskon!</h2>
+      <p class="section-desc">Putar roda keberuntungan dan dapatkan diskon spesial untuk pesanan kamu!</p>
+    </div>
+    <div class="gacha-inner">
+      <div class="wheel-container">
+        <div class="wheel-pointer"></div>
+        <canvas id="wheelCanvas" width="680" height="680"></canvas>
+        <div class="wheel-center">SPIN</div>
+      </div>
+      <button class="spin-btn" id="spinBtn" onclick="spinWheel()">&#127922; PUTAR SEKARANG!</button>
+      <div class="gacha-result" id="gachaResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section" id="gallery">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag" style="background: rgba(232,121,249,0.1); color: var(--fuchsia); border: 1px solid rgba(232,121,249,0.3);">&#128247; Gallery</div>
+      <h2 class="section-title">Foto <span class="text-fuchsia">Kelezatan</span></h2>
+      <p class="section-desc">Lihat betapa menggugah selera setiap mangkok mie sop kami!</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox('images/gallery-1.png')">
+        <img src="mie1.jpeg" alt="Mie Sop Spesial" loading="lazy" onerror="this.parentElement.classList.add('img-placeholder')">
+        <div class="overlay"><h4>Mie Sop Spesial</h4><p>Kuah kaldu premium</p></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/gallery-2.png')">
+        <img src="WhatsApp Image 2026-06-07 at 19.35.37.jpeg" alt="Mie Sop Original" loading="lazy" onerror="this.parentElement.classList.add('img-placeholder')">
+        <div class="overlay"><h4>Mie Sop Original</h4><p>Cita rasa autentik</p></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/gallery-3.png')">
+        <img src="WhatsApp Image 2026-06-07 at 19.38.24.jpeg" alt="Mie Goreng Pedas" loading="lazy" onerror="this.parentElement.classList.add('img-placeholder')">
+        <div class="overlay"><h4>Mie Goreng Pedas</h4><p>Pedas nampol!</p></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/gallery-4.png')">
+        <img src="es-rasa.png" alt="Es Jeruk segar" loading="lazy" onerror="this.parentElement.classList.add('img-placeholder')">
+        <div class="overlay"><h4>Mie Sop Seafood</h4><p>Lautan rasa</p></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/gallery-5.png')">
+        <img src="mie jumbo.webp" alt="Mie Sop Jumbo" loading="lazy" onerror="this.parentElement.classList.add('img-placeholder')">
+        <div class="overlay"><h4>Mie Sop Jumbo</h4><p>Ukuran jumbo puas!</p></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('images/gallery-6.png')">
+        <img src="es-teh.png" alt="Es Teh Segar" loading="lazy" onerror="this.parentElement.classList.add('img-placeholder')">
+        <div class="overlay"><h4>Es Teh Segar</h4><p>Pelengkap sempurna</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="Close lightbox">&times;</button>
+  <img id="lightboxImg" src="" alt="Gallery image">
+</div>
+
+<!-- ===== REVIEW FYP ===== -->
+<section class="section" id="reviewFyp" style="background: linear-gradient(180deg, var(--bg) 0%, var(--bg-card) 50%, var(--bg) 100%);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag" style="background: rgba(34,211,238,0.1); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3);">&#128293; FYP</div>
+      <h2 class="section-title">Review <span class="text-cyan">FYP</span> Banget!</h2>
+      <p class="section-desc">Mereka yang udah coba, langsung ketagihan!</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card">
+        <img src="WhatsApp Image 2026-06-07 at 19.35.37.jpeg" alt="Review 1" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='200px';">
+        <div class="review-card-content">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <h4>@chef.rina</h4>
+          <p> Mie sop paling enak yang pernah aku cobain! Kuahnya gurih banget &#10084;&#65039;</p>
+        </div>
+      </div>
+      <div class="review-card">
+        <img src="mie jumbo.webp" alt="Review 2" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='200px';">
+        <div class="review-card-content">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <h4>@foodie.medan</h4>
+          <p>Wajib banget dicoba! Bahan fresh, kuahnya mantap!</p>
+        </div>
+      </div>
+      <div class="review-card">
+        <img src="WhatsApp Image 2026-06-07 at 19.38.24.jpeg" alt="Review 3" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='200px';">
+        <div class="review-card-content">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <h4>@makanenak.id</h4>
+          <p>Pedasnya nampol! Tapi bikin nagih terus &#128293;</p>
+        </div>
+      </div>
+      <div class="review-card">
+        <img src="mie1.jpeg" alt="Review 4" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='200px';">
+        <div class="review-card-content">
+          <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#189;</div>
+          <h4>@kuliner_mdn</h4>
+          <p>Portionnya pas, harganya affordable. Auto langganan!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MENU ===== -->
+<section class="section" id="menu">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag" style="background: rgba(251,146,60,0.1); color: var(--orange); border: 1px solid rgba(251,146,60,0.3);">&#127858; Menu</div>
+      <h2 class="section-title">Pilih <span class="text-orange">Favoritmu!</span></h2>
+      <p class="section-desc">Semua menu dibuat fresh setiap hari, tanpa pengawet!</p>
+    </div>
+
+    <!-- Mie Sop -->
+    <div class="menu-section-divider"><span>&#127836; Mie Sop</span></div>
+    <div class="menu-grid">
+      <div class="menu-card food-glow">
+        <div class="menu-card-badge">Best Seller</div>
+        <img class="menu-card-img" src="WhatsApp Image 2026-06-07 at 19.35.37.jpeg" alt="Mie Sop Original" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='140px';">
+        <div class="menu-card-body">
+          <h3>Mie Sop Original</h3>
+          <p>Kuah kaldu ayam yang gurih dengan mie kuning kenyal, ditambah topping ayam suwir dan seledri segar.</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">7K</span>
+            <button class="menu-order-btn" onclick="orderItem('Mie Sop Original', '7K')">&#128722; Pesan</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card food-glow">
+        <div class="menu-card-badge">Pedas!</div>
+        <img class="menu-card-img" src="WhatsApp Image 2026-06-07 at 19.38.24.jpeg" alt="Mie Goreng Pedas" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='140px';">
+        <div class="menu-card-body">
+          <h3>Mie Goreng Pedas</h3>
+          <p>Versi pedas dari Mie Goreng Original dengan cabai rawit segar yang bikin ketagihan. Level pedas bisa disesuaikan!</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">8K</span>
+            <button class="menu-order-btn" onclick="orderItem('Mie Goreng Pedas', '8K')">&#128722; Pesan</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card food-glow">
+        <img class="menu-card-img" src="mie jumbo.webp" alt="Mie Sop Jumbo" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='140px';">
+        <div class="menu-card-body">
+          <h3>Mie Sop Jumbo</h3>
+          <p>Mie sop premium dengan Ukuran besar dan kuah medok , wajib dicoba!</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">12K</span>
+            <button class="menu-order-btn" onclick="orderItem('Mie Sop Jumbo', '12K')">&#128722; Pesan</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card food-glow">
+        <img class="menu-card-img" src="mie1.jpeg" alt="Mie Sop Spesial" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='140px';">
+        <div class="menu-card-body">
+          <h3>Mie Sop Spesial</h3>
+          <p>Versi spesial kayak hubungan mu dengan dia. Puas banget!</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">10K</span>
+            <button class="menu-order-btn" onclick="orderItem('Mie Sop Spesial', '10K')">&#128722; Pesan</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card food-glow">
+        <div class="menu-card-badge" style="background: linear-gradient(135deg, var(--fuchsia), #a855f7);">New!</div>
+        <img class="menu-card-img" src="mie1.jpeg" alt="Mie Sop Spesial" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='140px';">
+        <div class="menu-card-body">
+          <h3>Mie Sop Spesial</h3>
+          <p>Menu spesial dengan telur dadar, ayam suwir, kerupuk, dan kuah double. Komplit dan mengenyangkan!</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">10K</span>
+            <button class="menu-order-btn" onclick="orderItem('Mie Sop Spesial', '10K')">&#128722; Pesan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drinks -->
+    <div class="menu-section-divider"><span>&#129380; Minuman</span></div>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <img class="menu-card-img" src="es-teh.png" alt="Es Teh Manis" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='140px';">
+        <div class="menu-card-body">
+          <h3>Es Teh Manis</h3>
+          <p>Teh manis segar dingin yang sempurna menemani mie sop kamu. Bikin nagih!</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">2K</span>
+            <button class="menu-order-btn" onclick="orderItem('Es Teh Manis', '2K')">&#128722; Pesan</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img class="menu-card-img" src="es-rasa.png" alt="Es Jeruk" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='140px';">
+        <div class="menu-card-body">
+          <h3>Es Jeruk Segar</h3>
+          <p>Jeruk peras asli tanpa pengawet. Segar dan sehat, pelengkap mie sop yang pas!</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">2K</span>
+            <button class="menu-order-btn" onclick="orderItem('Es Jeruk Segar', '2K')">&#128722; Pesan</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img class="menu-card-img" src="kopi.jpg" alt="Kopi Hitam" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='140px';">
+        <div class="menu-card-body">
+          <h3>Kopi Hitam</h3>
+          <p>Kopi hitam pilihan yang bikin mata melek. Aroma khas, rasa mantap!</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">2K</span>
+            <button class="menu-order-btn" onclick="orderItem('Kopi Hitam', '2K')">&#128722; Pesan</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <img class="menu-card-img" src="download.jpg" alt="Air Mineral" loading="lazy" onerror="this.style.background='var(--gray-800)'; this.style.minHeight='140px';">
+        <div class="menu-card-body">
+          <h3>Air Mineral</h3>
+          <p>Air mineral segar untuk yang suka yang simple tapi menyegarkan.</p>
+          <div class="menu-card-footer">
+            <span class="menu-price">2K</span>
+            <button class="menu-order-btn" onclick="orderItem('Air Mineral', '2K')">&#128722; Pesan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section class="section" id="testimonials" style="background: linear-gradient(180deg, var(--bg) 0%, var(--bg-card) 50%, var(--bg) 100%);">
+  <div class="section-inner">
+    <div class="section-header">
+      <div class="section-tag" style="background: rgba(34,211,238,0.1); color: var(--cyan); border: 1px solid rgba(34,211,238,0.3);">&#128172; Testimoni</div>
+      <h2 class="section-title">Kata <span class="text-cyan">Mereka</span></h2>
+      <p class="section-desc">Bukan cuma kami yang bilang enak, mereka juga bilang!</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"Mie sop paling enak yang pernah aku makan! Kuahnya gurih, miennya kenyal, dan bahan-bahannya beneran fresh. Auto langganan!"</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="download (3).jpg" alt="Sarah" loading="lazy" onerror="this.style.background='var(--gray-700)'">
+          <div>
+            <div class="testimonial-name">Sarah Amalia</div>
+            <div class="testimonial-role">Food Blogger</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-text">"Awalnya ragu, tapi setelah cobain langsung ketagihan! Mie Sop Pedasnya tuh bener-bener nampol. Recommended banget!"</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="download (2).jpg" alt="Budi" loading="lazy" onerror="this.style.background='var(--gray-700)'">
+          <div>
+            <div class="testimonial-name">Budi Pratama</div>
+            <div class="testimonial-role">Mahasiswa USU</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#189;</div>
+        <p class="testimonial-text">"Pesan lewat WA, datang cepet, packaging rapi, dan rasanya konsisten enak. Ini standar mie sop Medan yang beneran!"</p>
+        <div class="testimonial-author">
+          <img class="testimonial-avatar" src="download (4).jpg" alt="Dewi" loading="lazy" onerror="this.style.background='var(--gray-700)'">
+          <div>
+            <div class="testimonial-name">Dewi Lestari</div>
+            <div class="testimonial-role">Karyawan Swasta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo">Namboru Par Miesop</a>
+      <p>Mie Sop khas Medan dengan bahan 100% fresh dan tanpa pengawet. Dibuat dengan cinta, disajikan dengan bangga!</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">&#128247;</a>
+        <a href="#" aria-label="TikTok">&#127909;</a>
+        <a href="https://wa.me/6281234567890" aria-label="WhatsApp">&#128172;</a>
+        <a href="#" aria-label="Facebook">&#127760;</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Menu</h4>
+      <a href="#menu">Mie Sop Original</a>
+      <a href="#menu">Mie Sop Pedas</a>
+      <a href="#menu">Mie Sop Seafood</a>
+      <a href="#menu">Mie Sop Jumbo</a>
+      <a href="#menu">Mie Sop Spesial</a>
+    </div>
+    <div class="footer-col">
+      <h4>Minuman</h4>
+      <a href="#menu">Es Teh Manis</a>
+      <a href="#menu">Es Jeruk Segar</a>
+      <a href="#menu">Kopi Hitam</a>
+      <a href="#menu">Air Mineral</a>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <a href="https://wa.me/6281234567890">&#128172; +62 812-3456-7890</a>
+      <a href="#">&#128205; Jl. jalur Hijau, belakang Unimed</a>
+      <a href="#">&#128231; halo@namboru.id</a>
+      <a href="#">&#128337; Buka 08:00 - 22:00</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>&copy; <span id="copyrightYear"></span> Namboru Par Miesop. All rights reserved.</span>
+    <span>Made with &#10084;&#65039; di Medan</span>
+  </div>
+</footer>
+
+<!-- ===== WA ORDER MODAL ===== -->
+<div class="wa-modal-overlay" id="waModalOverlay">
+  <div class="wa-modal" onclick="event.stopPropagation()">
+    <button class="wa-modal-close" onclick="closeWaModal()">&times;</button>
+    <h3>&#128172; Pesan via WhatsApp</h3>
+    <p>Isi data di bawah ini dan kami akan segera memproses pesananmu!</p>
+    <label for="waName">Nama</label>
+    <input type="text" id="waName" placeholder="Nama kamu">
+    <label for="waMenu">Pilih Menu</label>
+    <select id="waMenu">
+      <option value="">-- Pilih Menu --</option>
+      <option value="Mie Sop Original - 7K">Mie Sop Original - 7K</option>
+      <option value="Mie Sop Pedas - 8K">Mie Goreng Pedas - 8K</option>
+      <option value="Mie Sop Seafood - 12K">Mie Sop Jumbo - 12K</option>
+      <option value="Mie Sop Jumbo - 10K">Mie Sop Spesial - 10K</option>
+      <option value="Mie Sop Spesial - 10K">Mie Sop Spesial - 10K</option>
+      <option value="Es Teh Manis - 2K">Es Teh Manis - 2K</option>
+      <option value="Es Jeruk Segar - 2K">Es Jeruk Segar - 2K</option>
+      <option value="Kopi Hitam - 2K">Kopi Hitam - 2K</option>
+      <option value="Air Mineral - 2K">Air Mineral - 2K</option>
+    </select>
+    <label for="waAddress">Alamat Pengiriman</label>
+    <input type="text" id="waAddress" placeholder="Alamat lengkap kamu">
+    <label for="waNotes">Catatan (opsional)</label>
+    <textarea id="waNotes" placeholder="Contoh: pedas level 2, tanpa seledri, dll."></textarea>
+    <button class="wa-send-btn" onclick="sendWhatsApp()">&#128172; Kirim Pesanan via WA</button>
+  </div>
+</div>
+
+<!-- ===== WA RETURN OVERLAY ===== -->
+<div class="wa-return-overlay" id="waReturnOverlay">
+  <div class="check-icon">&#10004;</div>
+  <h3>Pesanan Terkirim!</h3>
+  <p>Kami sudah terima pesananmu. Tunggu konfirmasi dari kami ya!</p>
+  <button class="wa-return-btn" onclick="closeWaReturn()">&#128250; Kembali ke Namboru</button>
+</div>
+
+<!-- ===== BACK TO TOP ===== -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Back to top">&#8593;</button>
+
+<!-- ===== TOAST CONTAINER ===== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ===== CONFETTI CONTAINER ===== -->
+<div class="confetti-container" id="confettiContainer"></div>
+
+<!-- ===== FOMO POPUP ===== -->
+<div class="fomo-popup" id="fomoPopup">
+  <div class="fomo-popup-icon">&#128293;</div>
+  <div class="fomo-popup-text">
+    <h4>Seseorang baru saja pesan!</h4>
+    <p id="fomoText">Rina dari Medan baru pesan Mie Sop Pedas</p>
+  </div>
+  <button class="fomo-popup-close" onclick="closeFomo()" aria-label="Close">&times;</button>
+</div>
+
+<script>
+// ===== DYNAMIC COPYRIGHT YEAR =====
+document.getElementById('copyrightYear').textContent = new Date().getFullYear();
+
+// ===== NAVBAR SCROLL EFFECT =====
+const navbar = document.getElementById('navbar');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const currentScroll = window.pageYOffset;
+  if (currentScroll > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+  lastScroll = currentScroll;
+
+  // Back to top visibility
+  const backToTop = document.getElementById('backToTop');
+  if (currentScroll > 500) {
+    backToTop.classList.add('visible');
+  } else {
+    backToTop.classList.remove('visible');
+  }
+}, { passive: true });
+
+// ===== HAMBURGER MENU =====
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileOverlay = document.getElementById('mobileOverlay');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('open');
+  mobileOverlay.classList.toggle('show');
+  document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+});
+
+function closeMobileMenu() {
+  hamburger.classList.remove('active');
+  mobileMenu.classList.remove('open');
+  mobileOverlay.classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+mobileOverlay.addEventListener('click', closeMobileMenu);
+
+// ===== STEAM PARTICLES =====
+function createSteamParticles() {
+  const container = document.getElementById('steamContainer');
+  const count = window.innerWidth < 768 ? 8 : 15;
+  for (let i = 0; i < count; i++) {
+    const particle = document.createElement('div');
+    particle.classList.add('steam-particle');
+    const size = Math.random() * 60 + 30;
+    particle.style.width = size + 'px';
+    particle.style.height = size + 'px';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.top = (40 + Math.random() * 40) + '%';
+    particle.style.animationDuration = (Math.random() * 4 + 3) + 's';
+    particle.style.animationDelay = (Math.random() * 5) + 's';
+    container.appendChild(particle);
+  }
+}
+createSteamParticles();
+
+// ===== GACHA SPIN WHEEL =====
+const canvas = document.getElementById('wheelCanvas');
+const ctx = canvas.getContext('2d');
+const wheelPrizes = [
+  { label: '5%', color: '#bef264', textColor: '#09090b' },
+  { label: '10%', color: '#22d3ee', textColor: '#09090b' },
+  { label: '15%', color: '#e879f9', textColor: '#09090b' },
+  { label: 'FREE\nES TEH', color: '#fb923c', textColor: '#09090b' },
+  { label: '20%', color: '#a78bfa', textColor: '#09090b' },
+  { label: 'COBA\nLAGI', color: '#3f3f46', textColor: '#fafafa' },
+  { label: '10%', color: '#f472b6', textColor: '#09090b' },
+  { label: 'FREE\nKERUPUK', color: '#34d399', textColor: '#09090b' },
+];
+let currentRotation = 0;
+let isSpinning = false;
+
+function drawWheel(rotation) {
+  const centerX = canvas.width / 2;
+  const centerY = canvas.height / 2;
+  const radius = canvas.width / 2 - 20;
+  const sliceAngle = (2 * Math.PI) / wheelPrizes.length;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Outer glow
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, radius + 15, 0, 2 * Math.PI);
+  ctx.strokeStyle = 'rgba(190,242,100,0.2)';
+  ctx.lineWidth = 8;
+  ctx.stroke();
+  ctx.restore();
+
+  // Draw slices
+  for (let i = 0; i < wheelPrizes.length; i++) {
+    const startAngle = rotation + i * sliceAngle;
+    const endAngle = startAngle + sliceAngle;
+
+    // Slice
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(centerX, centerY);
+    ctx.arc(centerX, centerY, radius, startAngle, endAngle);
+    ctx.closePath();
+    ctx.fillStyle = wheelPrizes[i].color;
+    ctx.fill();
+
+    // Slice border
+    ctx.strokeStyle = 'rgba(9,9,11,0.3)';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    ctx.restore();
+
+    // Text
+    ctx.save();
+    ctx.translate(centerX, centerY);
+    ctx.rotate(startAngle + sliceAngle / 2);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = wheelPrizes[i].textColor;
+    ctx.font = 'bold 24px Inter, sans-serif';
+    const lines = wheelPrizes[i].label.split('\n');
+    if (lines.length > 1) {
+      ctx.fillText(lines[0], radius * 0.6, -8);
+      ctx.font = 'bold 20px Inter, sans-serif';
+      ctx.fillText(lines[1], radius * 0.6, 18);
+    } else {
+      ctx.fillText(wheelPrizes[i].label, radius * 0.6, 8);
+    }
+    ctx.restore();
+  }
+
+  // Center circle
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, 45, 0, 2 * Math.PI);
+  ctx.fillStyle = '#09090b';
+  ctx.fill();
+  ctx.strokeStyle = '#bef264';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+
+  // Outer ring dots
+  for (let i = 0; i < 32; i++) {
+    const dotAngle = (i / 32) * 2 * Math.PI;
+    const dotX = centerX + (radius + 8) * Math.cos(dotAngle);
+    const dotY = centerY + (radius + 8) * Math.sin(dotAngle);
+    ctx.beginPath();
+    ctx.arc(dotX, dotY, 4, 0, 2 * Math.PI);
+    ctx.fillStyle = i % 2 === 0 ? '#bef264' : '#22d3ee';
+    ctx.fill();
+  }
+}
+
+drawWheel(currentRotation);
+
+function spinWheel() {
+  if (isSpinning) return;
+  isSpinning = true;
+  document.getElementById('spinBtn').disabled = true;
+  document.getElementById('gachaResult').textContent = '';
+
+  const totalRotation = Math.PI * 2 * (5 + Math.random() * 5); // 5-10 full spins
+  const targetRotation = currentRotation + totalRotation;
+  const duration = 4000;
+  const startTime = performance.now();
+  const startRotation = currentRotation;
+
+  function animate(time) {
+    const elapsed = time - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+
+    // Easing out cubic
+    const eased = 1 - Math.pow(1 - progress, 3);
+    currentRotation = startRotation + totalRotation * eased;
+
+    drawWheel(currentRotation);
+
+    if (progress < 1) {
+      requestAnimationFrame(animate);
+    } else {
+      isSpinning = false;
+      document.getElementById('spinBtn').disabled = false;
+
+      // Determine prize
+      const sliceAngle = (2 * Math.PI) / wheelPrizes.length;
+      const normalizedAngle = (((-currentRotation % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI));
+      // The pointer is at the top (3π/2 or -π/2)
+      const pointerAngle = (3 * Math.PI / 2);
+      const adjustedAngle = ((pointerAngle - normalizedAngle) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI);
+      const prizeIndex = Math.floor(adjustedAngle / sliceAngle);
+      const prize = wheelPrizes[prizeIndex % wheelPrizes.length];
+
+      const resultEl = document.getElementById('gachaResult');
+      if (prize.label === 'COBA\nLAGI') {
+        resultEl.innerHTML = '&#128517; Yah, coba lagi ya! Semoga beruntung next time!';
+        resultEl.style.color = 'var(--gray-400)';
+        showToast('Sayang sekali! Coba lagi ya!', 'warning');
+      } else {
+        const displayLabel = prize.label.replace('\n', ' ');
+        resultEl.innerHTML = '&#127881; Selamat! Kamu dapet <span style="color:' + prize.color + '">' + displayLabel + '</span>!';
+        resultEl.style.color = 'var(--lime)';
+        showToast('Selamat! Kamu dapet ' + displayLabel + '!', 'success');
+        launchConfetti();
+      }
+    }
+  }
+  requestAnimationFrame(animate);
+}
+
+// ===== LIGHTBOX =====
+function openLightbox(src) {
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  lightboxImg.src = src;
+  lightbox.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
+});
+
+// ===== WA MODAL =====
+function openWaModal(itemName) {
+  const overlay = document.getElementById('waModalOverlay');
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+  if (itemName) {
+    const select = document.getElementById('waMenu');
+    for (let i = 0; i < select.options.length; i++) {
+      if (select.options[i].value.includes(itemName)) {
+        select.selectedIndex = i;
+        break;
+      }
+    }
+  }
+}
+function closeWaModal() {
+  document.getElementById('waModalOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.getElementById('waModalOverlay').addEventListener('click', (e) => {
+  if (e.target === e.currentTarget) closeWaModal();
+});
+
+function orderItem(name, price) {
+  openWaModal(name);
+  showToast(name + ' dipilih! Lengkapi pesananmu.', 'info');
+}
+
+function sendWhatsApp() {
+  const name = document.getElementById('waName').value.trim();
+  const menu = document.getElementById('waMenu').value;
+  const address = document.getElementById('waAddress').value.trim();
+  const notes = document.getElementById('waNotes').value.trim();
+
+  if (!name) { showToast('Isi nama kamu dulu ya!', 'warning'); return; }
+  if (!menu) { showToast('Pilih menu dulu ya!', 'warning'); return; }
+  if (!address) { showToast('Isi alamat pengiriman dulu ya!', 'warning'); return; }
+
+  let message = `Halo Namboru Par Miesop! 👋\n\n`;
+  message += `Saya mau pesan:\n`;
+  message += `📦 Menu: ${menu}\n`;
+  message += `👤 Nama: ${name}\n`;
+  message += `📍 Alamat: ${address}\n`;
+  if (notes) message += `📝 Catatan: ${notes}\n`;
+  message += `\nTerima kasih! 🙏`;
+
+  const waUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(message)}`;
+  window.open(waUrl, '_blank');
+
+  closeWaModal();
+
+  // Show return overlay
+  setTimeout(() => {
+    document.getElementById('waReturnOverlay').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }, 500);
+
+  // Clear form
+  document.getElementById('waName').value = '';
+  document.getElementById('waMenu').selectedIndex = 0;
+  document.getElementById('waAddress').value = '';
+  document.getElementById('waNotes').value = '';
+}
+
+function closeWaReturn() {
+  document.getElementById('waReturnOverlay').classList.remove('active');
+  document.body.style.overflow = '';
+  showToast('Terima kasih sudah memesan! 🙏', 'success');
+}
+
+// ===== TOAST SYSTEM =====
+let toastCounter = 0;
+function showToast(message, type = 'info') {
+  const container = document.getElementById('toastContainer');
+  const toast = document.createElement('div');
+  toast.className = `toast ${type}`;
+  toast.id = 'toast-' + (++toastCounter);
+
+  let icon = '&#9432;';
+  if (type === 'success') icon = '&#10004;';
+  else if (type === 'warning') icon = '&#9888;';
+
+  toast.innerHTML = `<span class="toast-icon">${icon}</span><span class="toast-msg">${message}</span>`;
+  container.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add('removing');
+    setTimeout(() => toast.remove(), 300);
+  }, 3500);
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const container = document.getElementById('confettiContainer');
+  const colors = ['#bef264', '#e879f9', '#22d3ee', '#fb923c', '#f472b6', '#a78bfa', '#34d399'];
+  const count = 80;
+
+  for (let i = 0; i < count; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.top = '-10px';
+    piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (Math.random() * 8 + 5) + 'px';
+    piece.style.height = (Math.random() * 8 + 5) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDuration = (Math.random() * 2 + 2) + 's';
+    piece.style.animationDelay = (Math.random() * 0.5) + 's';
+    container.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 5000);
+  }
+}
+
+// ===== FOMO POPUP =====
+const fomoMessages = [
+  'Rina dari Medan baru pesan Mie Sop Pedas',
+  'Andi dari Helvetia pesan 3 mangkok Mie Sop Original',
+  'Siti dari Amplas pesan Mie Sop Seafood + Es Teh',
+  'Dian dari Setiabudi pesan Mie Sop Jumbo',
+  'Riko dari Petisah pesan 2 Mie Sop Spesial',
+  'Maya dari Polonia pesan Mie Sop Pedas level 3',
+];
+
+let fomoShown = false;
+function showFomo() {
+  if (fomoShown) return;
+  fomoShown = true;
+  const popup = document.getElementById('fomoPopup');
+  const fomoText = document.getElementById('fomoText');
+  fomoText.textContent = fomoMessages[Math.floor(Math.random() * fomoMessages.length)];
+  popup.classList.add('show');
+
+  // Auto hide after 5 seconds
+  setTimeout(() => {
+    popup.classList.remove('show');
+  }, 5000);
+}
+
+setTimeout(showFomo, 6000);
+
+// Show more fomo popups periodically
+setInterval(() => {
+  if (!fomoShown) return;
+  const popup = document.getElementById('fomoPopup');
+  if (!popup.classList.contains('show')) {
+    const fomoText = document.getElementById('fomoText');
+    fomoText.textContent = fomoMessages[Math.floor(Math.random() * fomoMessages.length)];
+    popup.classList.add('show');
+    setTimeout(() => popup.classList.remove('show'), 5000);
+  }
+}, 20000);
+
+function closeFomo() {
+  document.getElementById('fomoPopup').classList.remove('show');
+}
+
+// ===== SMOOTH SCROLL FOR ANCHOR LINKS =====
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// ===== INTERSECTION OBSERVER FOR ANIMATIONS =====
+const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -50px 0px' };
+const fadeObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      fadeObserver.unobserve(entry.target);
+    }
+  });
+}, observerOptions);
+
+// Observe elements for fade-in
+document.querySelectorAll('.stat-card, .menu-card, .gallery-item, .review-card, .testimonial-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+  fadeObserver.observe(el);
+});
+
+// ===== KEYBOARD ESCAPE HANDLER =====
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    closeWaModal();
+    closeLightbox();
+    closeWaReturn();
+    closeMobileMenu();
+  }
+});
+
+// ===== INITIAL TOAST =====
+setTimeout(() => {
+  showToast('Selamat datang di Namboru Par Miesop! 🍜', 'success');
+}, 1500);
+</script>
+
+</body>
+</html>
